@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+<!--<!DOCTYPE html>-->
+{% block title %} Sign Up {% endblock %}
+
+{% block content %}
+<h1>Sign Up Page </h1>
+<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eligendi laudantium nam necessitatibus neque qui quidem quo tenetur? Accusantium autem commodi corporis, cumque deserunt eius id itaque labore natus nisi nostrum, nulla obcaecati odio officia quisquam recusandae sint tempora veritatis voluptatibus.</p>
+<form action="" method="POST">
+    {% csrf_token %}
+    <fieldset>
+        <h2>Personal Information</h2>
+        <div class="form-group">
+            <label for="first_name">FIRST NAME:</label>
+            <input type="text" name="first_name" id="first_name">
+
+            <label for="last_name">LAST NAME:</label>
+            <input type="text" name="last_name" id="last_name">
+
+            <label for="middle_name">MIDDLE NAME</label>
+            <input type="text" name="middle_name" id="middle_name">
+        </div>
+
+        <fieldset class="form-inline">
+            <legend>GENDER:</legend>
+            <input type="radio" name="gender" id="male" value="MALE">
+            <label for="male">MALE</label>
+
+            <input type="radio" name="gender" id="female" value="FEMALE">
+            <label for="female">FEMALE</label>
+        </fieldset>
+
+        <fieldset class="form-inline">
+            <legend>RESIDENCE</legend>
+            <input type="checkbox" name="residence" id="residence1" value="nairobi">
+            <label for="residence1">NAIROBI</label>
+
+            <input type="checkbox" name="residence" id="residence2" value="mombasa">
+            <label for="residence2">MOMBASA</label>
+
+            <input type="checkbox" name="residence" id="residence3" value="nakuru">
+            <label for="residence3">NAKURU</label>
+        </fieldset>
+
+        <label for="marital_status">MARITAL STATUS:</label>
+        <select name="marital_status" id="marital_status">
+            <option value="">---Select here---</option>
+            <option value="married">MARRIED</option>
+            <option value="divorced">DIVORCED</option>
+            <option value="complicated">COMPLICATED</option>
+            <option value="open">OPEN</option>
+        </select>
+
+        <br><br>
+        <input type="submit" class="submit" value="submit">
+    </fieldset>
+</form>
+{% endblock %}

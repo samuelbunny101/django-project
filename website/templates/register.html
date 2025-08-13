@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="../../static/assets/css/main.css">
+</head>
+<body>
+
+<style>
+
+</style>
+
+<div>
+    <form action="" method="POST">
+    {% csrf_token %}
+<!--    {{ form.as_p }}   -->
+        <input type="text" name="username" placeholder="Username">
+        <input type="password" name="password" placeholder="Password"><br>
+        <button type="submit">Register</button>
+        <p>Already registered ?<a href="{% url 'login' %}">Login Here</a></p>
+    </form>
+
+</div>
+
+</body>
+</html>

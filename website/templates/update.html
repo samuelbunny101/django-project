@@ -1,0 +1,65 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Person</title>
+    <link rel="stylesheet" href="{% static 'assets/css/main.css'%}">
+    <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.css'%}">
+</head>
+<body>
+
+<form action="" method="POST">
+    {% csrf_token %}
+    <fieldset>
+        <h2> Update Personal Information</h2>
+        <div class="form-group">
+            <label for="first_name">FIRST NAME:</label>
+            <input type="text" name="first_name" id="first_name" value="{{ person.first_name }}">
+
+            <label for="last_name">LAST NAME:</label>
+            <input type="text" name="last_name" id="last_name" value="{{ person.last_name }}">
+
+            <label for="middle_name">MIDDLE NAME</label>
+            <input type="text" name="middle_name" id="middle_name" value="{{ person.middle_name }}">
+        </div>
+
+        <fieldset class="form-inline">
+            <legend>GENDER:</legend>
+            <input type="radio" name="gender" id="male" value="MALE" {% if person.gender == 'MALE' %} checked {% endif %}>
+            <label for="male">MALE</label>
+
+            <input type="radio" name="gender" id="female" value="FEMALE" {% if person.gender == 'FEMALE' %} checked {% endif %}>
+            <label for="female">FEMALE</label>
+        </fieldset>
+
+        <fieldset class="form-inline">
+            <legend>RESIDENCE</legend>
+            <input type="checkbox" name="residence" id="residence1" value="nairobi" {% if 'nairobi' in person.residence %} checked {% endif %}>
+            <label for="residence1">NAIROBI</label>
+
+            <input type="checkbox" name="residence" id="residence2" value="mombasa" {% if 'mombasa' in person.residence %} checked {% endif %}>
+            <label for="residence2">MOMBASA</label>
+
+            <input type="checkbox" name="residence" id="residence3" value="nakuru" {% if 'nakuru' in person.residence %} checked {% endif %}>
+            <label for="residence3">NAKURU</label>
+        </fieldset>
+
+        <label for="marital_status">MARITAL STATUS:</label>
+        <select name="marital_status" id="marital_status">
+            <option value="">---Select here---</option>
+            <option value="married" {% if person.marital_status == "married" %} Selected {% endif %}>MARRIED</option>
+            <option value="divorced" {% if person.marital_status == "divorced "%} Selected {% endif %}>DIVORCED</option>
+            <option value="complicated" {% if person.marital_status == "complicate" %} Selected {% endif %}>COMPLICATED</option>
+            <option value="open" {% if person.marital_status == "open" %} Selected {% endif %}>OPEN</option>
+            <option value="single" {% if person.marital_status == "single" %} Selected {% endif %}>SINGLE</option>
+        </select>
+
+        <br><br>
+        <input type="submit" value="Update">
+    </fieldset>
+</form>
+
+</body>
+</html>

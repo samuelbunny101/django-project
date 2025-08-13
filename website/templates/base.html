@@ -1,0 +1,28 @@
+{% load static %}
+<!--<!DOCTYPE html>-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'assets/css/main.css'%}">
+    <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.css'%}">
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="{% url 'index' %}">HOME</a></li>
+    <li><a href="{% url 'about' %}">ABOUT</a></li>
+    <li><a href="{% url 'contact' %}">CONTACT</a></li>
+    <li><a href="{% url 'gallery' %}">GALLERY</a></li>
+    <li><a href="{% url 'signup' %}">SIGN UP</a></li>
+  </ul>
+    <a href="{% url 'register' %}"><button class="btn btn-success mx-2">REGISTER HERE</button></a>
+    <a href="{% url 'mpesaapi' %}"><button class="btn btn-warning">DONATE NOW</button></a>
+</nav>
+{% block content %}
+
+{% endblock %}
+
+</body>
+</html>

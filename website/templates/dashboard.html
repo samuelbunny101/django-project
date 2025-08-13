@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="../../static/assets/bootstrap/css/bootstrap.css">
+    <style>
+        table {
+            font-family: arial, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td, th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #dddddd;
+        }
+    </style>
+</head>
+<body>
+
+<div style="margin: 20px">
+    <h2>All Personal Infos</h2>
+</div>
+<div style="margin: 30px; background-color: white; border-radius: 15px;">
+    <div>
+        <h2>Personal Information Dashboard</h2>
+    </div>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; background-color: white; border-radius: 10px;">
+        <tr style="background-color: teal; color: white; border-radius: 10px;">
+            <th>First Name</th>
+            <th>Middle Name</th>
+            <th>Last Name</th>
+            <th>Gender</th>
+            <th>Residence</th>
+            <th>Marital Status</th>
+            <th></th>
+            <th></th>
+        </tr>
+
+            {% for person in people %}
+            <tr style="background-color: rosybrown;">
+                <td>{{ person.first_name }}</td>
+                <td>{{ person.last_name }}</td>
+                <td>{{ person.middle_name }}</td>
+                <td>{{ person.gender }}</td>
+                <td>{{ person.residence|join:", "}}</td>
+                <td>{{ person.marital_status }}</td>
+                <td><a href="{% url 'delete' person.id %}" class="btn btn-danger" type="button" onclick="return confirm('Are you sure yo want to delete the person ?')">DELETE</a></td>
+                <td><a href="{% url 'update' person.id %}" class="btn btn-success" type="button">UPDATE</a></td>
+            </tr>
+            {% endfor %}
+
+    </table>
+</div>
+
+
+<!--        <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">-->
+<!--            <div>-->
+<!--                Showing 1 to 2 of 2 entries-->
+<!--            </div>-->
+<!--            <div style="display: flex; gap: 5px;">-->
+<!--                <button style="padding: 5px 10px; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 3px; cursor: pointer;">Previous</button>-->
+<!--                <button style="padding: 5px 10px; background-color: teal; color: white; border: none; border-radius: 3px; cursor: pointer;">1</button>-->
+<!--                <button style="padding: 5px 10px; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 3px; cursor: pointer;">Next</button>-->
+<!--            </div>-->
+<!--        </div>-->
+
+
+</body>
+</html>

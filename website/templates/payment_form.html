@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+<!--<!DOCTYPE html>-->
+<html lang="en">
+{% block title %} M-PESA Payment {% endblock %}
+
+{% block content %}
+
+<style>
+    .mpesa-form-container {
+        max-width: 400px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .mpesa-form-container h2 {
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 25px;
+        font-family: sans-serif;
+        font-size: 24px;
+    }
+
+    .mpesa-form-container form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .mpesa-form-container input[type="text"] {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    .mpesa-form-container input[type="text"]:focus {
+        border-color: #4CAF50;
+    }
+
+    .mpesa-form-container button {
+        background-color: #4CAF50;
+        color: white;
+        padding: 14px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .mpesa-form-container button:hover {
+        background-color: #45a049;
+    }
+</style>
+
+<div class="mpesa-form-container">
+    <h2>Initiate M-PESA Payment</h2>
+    <form action="" method="POST">
+        {% csrf_token %}
+        <input type="text" name="phone" placeholder="07xxxxxxxx" required>
+        <input type="text" name="amount" placeholder="Amount" required>
+        <button type="submit">Pay</button>
+    </form>
+</div>
+
+{% endblock %}
